@@ -1,4 +1,4 @@
-## Why a Default MCP Mediator?
+## Why an MCP Mediator?
 
 At its core, the MCP Mediator is about **extensibility** and **composition**:
 
