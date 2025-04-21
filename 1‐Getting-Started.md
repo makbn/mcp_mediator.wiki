@@ -72,14 +72,23 @@ A client sends a *JSON‑RPC* call on `STDIO`:
 
 -  The transport server deserializes it to an instance of `McpRequest` in this case, [`AllDockerContainersMcpRequest`](../blob/master/mcp-mediator-implementation-docker/src/main/java/io/github/makbn/mcp/mediator/docker/request/AllDockerContainersMcpRequest.java).
 
-5. **Dispatching**
+### 5. **Dispatching**
 
 MCP Mediator intervene the call to the MCP Tool in [`McpMediator#execute(T request)`](../blob/f64c098bc086bcb7cb17b376902971b2115e2e44/mcp-mediator-api/src/main/java/io/github/makbn/mcp/mediator/api/McpMediator.java#L39) after converting the incoming request to an isnatnce of `McpRequest`. 
 
 - The `McpRequest` is routed to the appropriate registered MCP Mediator Request Handler—or to the remote MCP server when in proxy mode—based on the existing mapping between MCP tools and their corresponding handlers. To delegate the handling of a request, the MCP Mediator queries all registered handlers to determine which one is capable of processing the request. This is done via the [`McpMediatorRequestHandler#canHandle(McpMediatorRequest<?> request)`](../blob/f64c098bc086bcb7cb17b376902971b2115e2e44/mcp-mediator-api/src/main/java/io/github/makbn/mcp/mediator/api/McpMediatorRequestHandler.java#L29) method. This mechanism enables dynamic routing of incoming requests—either for immediate handling or to be passed along—without the need to propagate further down the call stack.
 
 
-6. **Tool Execution**
-7. **Response Delivery**
-8. **Lifecycle Hooks**
+### 6. **Tool Execution**
+
+Each registered MCP Mediator Request Handler is responsible for handling requests by implementing the `McpMediatorRequestHandler#handle(T request)` method. This method should process the request **synchronously**. If the underlying logic is asynchronous, the implementation must ensure it waits for the result and returns it synchronously. Currently, the MCP Mediator manages both sync and async execution modes internally.
+
+- A single `McpMediatorRequestHandler<T extends McpMediatorRequest<R>, R>` can be responsible for handling multiple request types, as long as each request is a subclass of `T` and the [`McpMediatorRequestHandler#canHandle(McpMediatorRequest<?> request)`](../blob/f64c098bc086bcb7cb17b376902971b2115e2e44/mcp-mediator-api/src/main/java/io/github/makbn/mcp/mediator/api/McpMediatorRequestHandler.java#L29) method returns `true` for it.
+
+- Any unhandled exception thrown during the execution of `handle(T request)` will result in an error callback to the MCP Tool, sending the exception’s message back to the client.
+
+
+
+### 7. **Response Delivery**
+### 8. **Lifecycle Hooks**
 
