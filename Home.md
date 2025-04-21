@@ -35,4 +35,4 @@ The MCP Mediator follows the Model Context Protocol architecture:
    - Passes the request execution result back 
 
 
-Feel free to explore and contribute! Start [here](../CONTRIBUTING.md)!
+Feel free to explore and contribute! Start [here](../blob/master/CONTRIBUTING.md)!
