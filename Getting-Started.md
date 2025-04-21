@@ -20,6 +20,15 @@ Put another way, the Default Mediator is your **extension bus**: it wires up all
 Below is a step‑by‑step view of what happens from startup through handling a single request:
 
 1. **Construction**
+By Constructing the MCP Mediator, we are decating all the information about the protocol an server funtionality of the MCP Mediator Server. most of the configurations defined at this point of the time and can not be changed later!
+```java
+DefaultMcpMediator mediator = new DefaultMcpMediator(config);
+```
+-  Stores your McpMediatorConfigurationSpec (transport, serverName, version, etc.).
+-  Initializes internal lists for handlers and listeners.
+
+Read more about the available configuration point  on the [Configuration](wiki/configuration) page.
+
 2. **Handler Registration**
 3. **Initialization**
 4. **Incoming Request**
