@@ -10,4 +10,4 @@ Model Context Protocol (MCP):
 
 - [Official MCP Specification](https://modelcontextprotocol.io/specification)
 - [Official Java SDK](https://modelcontextprotocol.io/sdk/java/mcp-overview)
-- [Spring AI- MCP Spring] (https://docs.spring.io/spring-ai-mcp/reference/spring-mcp.html)
+- [Spring AI- MCP Spring](https://docs.spring.io/spring-ai-mcp/reference/spring-mcp.html)
