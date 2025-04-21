@@ -54,7 +54,7 @@ mediator.initialize();
 
 -  Builds the transport server (e.g. McpSyncServer over `STDIO`).
 -  Calls `delegate()`:
-   -  Creates a connection between the registered MCP Request Hnadlers and MCP Server `Tools`
+   -  Creates a connection between the registered MCP Mediator Request Hnadlers and MCP Server `Tools`
    -  Registers each request hander as a MCP server capability to be advertiesed to the MCP Client during initialization lifecycle.
    -  Creates an adapter to deserialize the incoming call/request from client to this call to extract the request from the invocation paramters
    -  Defaines the step to Serialize the the request handler execution result as the MCP Toll invocation callback.
@@ -65,14 +65,20 @@ In the proxy mode, this step also creates the connection between the Proxy MCP M
 
 ### 4. **Incoming Request**
 
-A client sends a JSON‑RPC call on STDIO:
+A client sends a *JSON‑RPC* call on `STDIO`:
 ```json
 {"jsonrpc":"2.0","method":"docker.listContainers","params":{"loadAllContainers":"false"},"id":1}
 ```
 
--  The transport server deserializes it to an instance of McpRequest in this case, [`AllDockerContainersMcpRequest`](../blob/master/mcp-mediator-implementation-docker/src/main/java/io/github/makbn/mcp/mediator/docker/request/AllDockerContainersMcpRequest.java).
+-  The transport server deserializes it to an instance of `McpRequest` in this case, [`AllDockerContainersMcpRequest`](../blob/master/mcp-mediator-implementation-docker/src/main/java/io/github/makbn/mcp/mediator/docker/request/AllDockerContainersMcpRequest.java).
 
 5. **Dispatching**
+
+MCP Mediator intervene the call to the MCP Tool in [`McpMediator#execute(T request)`](../blob/f64c098bc086bcb7cb17b376902971b2115e2e44/mcp-mediator-api/src/main/java/io/github/makbn/mcp/mediator/api/McpMediator.java#L39) after converting the incoming request to an isnatnce of `McpRequest`. 
+
+- The `McpRequest` is routed to the appropriate registered MCP Mediator Request Handler—or to the remote MCP server when in proxy mode—based on the existing mapping between MCP tools and their corresponding handlers. To delegate the handling of a request, the MCP Mediator queries all registered handlers to determine which one is capable of processing the request. This is done via the [`McpMediatorRequestHandler#canHandle(McpMediatorRequest<?> request)`](../blob/f64c098bc086bcb7cb17b376902971b2115e2e44/mcp-mediator-api/src/main/java/io/github/makbn/mcp/mediator/api/McpMediatorRequestHandler.java#L29) method. This mechanism enables dynamic routing of incoming requests—either for immediate handling or to be passed along—without the need to propagate further down the call stack.
+
+
 6. **Tool Execution**
 7. **Response Delivery**
 8. **Lifecycle Hooks**
