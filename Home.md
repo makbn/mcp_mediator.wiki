@@ -5,7 +5,7 @@ Welcome to the **MCP Mediator** project wiki! The MCP Mediator is a Java‑based
 This wiki is organized as follows:
 - [Getting Started](wiki/Getting-Started)  
 - [Basic Usage](Basic‑Usage)  
-- [Configuration](Configuration)  
+- [Configuration](wiki/Configuration)  
 - [Components](Components)  
 
 Feel free to explore and contribute!
