@@ -20,6 +20,7 @@ Put another way, the Default Mediator is your **extension bus**: it wires up all
 Below is a step‑by‑step view of what happens from startup through handling a single request:
 
 1. **Construction**
+
 By constructing the MCP Mediator, we are defining all the protocol-related and server functionality details of the MCP Mediator Server. Most of the configurations are set at this point in time and cannot be changed later.
 
 ```java
@@ -46,6 +47,21 @@ mediator.registerHandler(new MyCustomHandler());
 we can register request handler after initializing/starting tht Mediator instance, it will update the recievable/handlable request map, registers the new handler as a MCP Tool and notify the clients of the change in the list of available tools.
 
 3. **Initialization**
+
+```java
+mediator.initialize();
+```
+
+-  Builds the transport server (e.g. McpSyncServer over `STDIO`).
+-  Calls `delegate()`:
+   -  Creates a connection between the registered MCP Request Hnadlers and MCP Server `Tools`
+   -  Registers each request hander as a MCP server capability to be advertiesed to the MCP Client during initialization lifecycle.
+   -  Creates an adapter to deserialize the incoming call/request from client to this call to extract the request from the invocation paramters
+   -  Defaines the step to Serialize the the request handler execution result as the MCP Toll invocation callback.
+
+In the proxy mode, this step also creates the connection between the Proxy MCP Mediator class and stablish the delegation between the client and remote MCP servers similar to the request handlers initialization process. Read more about that on the Proxy MCP Mediator section.
+
+
 4. **Incoming Request**
 5. **Dispatching**
 6. **Tool Execution**
