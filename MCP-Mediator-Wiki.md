@@ -1,9 +1,30 @@
-Welcome to the **MCP Mediator** project wiki! The MCP Mediator is a Java‑based implementation of the Model Context Protocol, enabling seamless integration between MCP clients and servers.  
+## Why a Default MCP Mediator?
 
-This wiki is organized as follows:
-- [Getting Started](Getting‑Started)  
-- [Basic Usage](Basic‑Usage)  
-- [Configuration](Configuration)  
-- [Components](Components)  
+At its core, the MCP Mediator is about **extensibility** and **composition**:
 
-Feel free to explore and contribute!
+- **Aggregate existing MCP servers**  
+  Many services already expose MCP‑compatible endpoints (e.g. language models, Docker, Dropbox). A Default Mediator lets you bring all of those under one roof without touching each server’s code.  
+
+- **Inject new functionality**  
+  By simply writing and registering a new `McpMediatorRequestHandler`, you “plug in” a brand‑new tool or workflow (for example, a Kubernetes handler, a database query tool, or custom domain logic).  
+
+- **Unified transport/shipping**  
+  You get STDIO, SSE or even HTTP/S transports “for free” via configuration. No need to rewire JSON‑RPC, message framing, retries, etc., every time.  
+
+Put another way, the Default Mediator is your **extension bus**: it wires up all existing tools and gives you a clean hook to add whatever you need next.
+
+---
+
+## DefaultMcpMediator Lifecycle & Call Trace
+
+Below is a step‑by‑step view of what happens from startup through handling a single request:
+
+1. **Construction**
+2. **Handler Registration**
+3. **Initialization**
+4. **Incoming Request**
+5. **Dispatching**
+6. **Tool Execution**
+7. **Response Delivery**
+8. **Lifecycle Hooks**
+
