@@ -40,6 +40,9 @@ mediator.registerHandler(new MyCustomHandler());
 -  Internally adds each handler to a List<McpMediatorRequestHandler>.
 -  Creates a map between all the recievable/handlable request and their approporate requst handler.
 
+> [!IMPORTANT]  
+> No network I/O happens yet—just in‑memory registration.
+
 we can register request handler after initializing/starting tht Mediator instance, it will update the recievable/handlable request map, registers the new handler as a MCP Tool and notify the clients of the change in the list of available tools.
 
 3. **Initialization**
