@@ -39,6 +39,7 @@ mediator.registerHandler(new MyCustomHandler());
 `McpRequestHandler` is the main component for expanding the functionality, connecting to existing servers, connection to existing server layers, and invoing any form of procss. There are some implementations avilable as exmaples. During the request handler registration, MCP Mediator:
 -  Internally adds each handler to a List<McpMediatorRequestHandler>.
 -  Creates a map between all the recievable/handlable request and their approporate requst handler.
+
 we can register request handler after initializing/starting tht Mediator instance, it will update the recievable/handlable request map, registers the new handler as a MCP Tool and notify the clients of the change in the list of available tools.
 
 3. **Initialization**
