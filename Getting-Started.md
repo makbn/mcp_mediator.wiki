@@ -27,7 +27,7 @@ DefaultMcpMediator mediator = new DefaultMcpMediator(config);
 -  Stores your McpMediatorConfigurationSpec (transport, serverName, version, etc.).
 -  Initializes internal lists for handlers and listeners.
 
-Read more about the available configuration point  on the [Configuration](/wiki/Configuration) page.
+Read more about the available configuration point  on the [Configuration](Configuration) page.
 
 2. **Handler Registration**
 3. **Initialization**
