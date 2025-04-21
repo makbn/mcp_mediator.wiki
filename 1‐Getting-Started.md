@@ -58,11 +58,20 @@ mediator.initialize();
    -  Registers each request hander as a MCP server capability to be advertiesed to the MCP Client during initialization lifecycle.
    -  Creates an adapter to deserialize the incoming call/request from client to this call to extract the request from the invocation paramters
    -  Defaines the step to Serialize the the request handler execution result as the MCP Toll invocation callback.
+   -  Starts listening on the chosen transport. 
 
 In the proxy mode, this step also creates the connection between the Proxy MCP Mediator class and stablish the delegation between the client and remote MCP servers similar to the request handlers initialization process. Read more about that on the Proxy MCP Mediator section.
 
 
 ### 4. **Incoming Request**
+
+A client sends a JSON‑RPC call on STDIO:
+```json
+{"jsonrpc":"2.0","method":"docker.listContainers","params":{"loadAllContainers":"false"},"id":1}
+```
+
+-  The transport server deserializes it to an instance of McpRequest in this case, [`AllDockerContainersMcpRequest`](mcp_mediator/blob/master/mcp-mediator-implementation-docker/src/main/java/io/github/makbn/mcp/mediator/docker/request/AllDockerContainersMcpRequest.java).
+
 5. **Dispatching**
 6. **Tool Execution**
 7. **Response Delivery**
