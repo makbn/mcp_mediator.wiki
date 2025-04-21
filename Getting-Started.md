@@ -20,7 +20,8 @@ Put another way, the Default Mediator is your **extension bus**: it wires up all
 Below is a step‑by‑step view of what happens from startup through handling a single request:
 
 1. **Construction**
-By Constructing the MCP Mediator, we are decating all the information about the protocol an server funtionality of the MCP Mediator Server. most of the configurations defined at this point of the time and can not be changed later!
+By constructing the MCP Mediator, we are defining all the protocol-related and server functionality details of the MCP Mediator Server. Most of the configurations are set at this point in time and cannot be changed later.
+
 ```java
 DefaultMcpMediator mediator = new DefaultMcpMediator(config);
 ```
@@ -30,6 +31,16 @@ DefaultMcpMediator mediator = new DefaultMcpMediator(config);
 Read more about the available configuration point  on the [Configuration](Configuration) page.
 
 2. **Handler Registration**
+
+```java
+mediator.registerHandler(new DockerMcpRequestHandler());
+mediator.registerHandler(new MyCustomHandler());
+```
+`McpRequestHandler` is the main component for expanding the functionality, connecting to existing servers, connection to existing server layers, and invoing any form of procss. There are some implementations avilable as exmaples. During the request handler registration, MCP Mediator:
+-  Internally adds each handler to a List<McpMediatorRequestHandler>.
+-  Creates a map between all the recievable/handlable request and their approporate requst handler.
+we can register request handler after initializing/starting tht Mediator instance, it will update the recievable/handlable request map, registers the new handler as a MCP Tool and notify the clients of the change in the list of available tools.
+
 3. **Initialization**
 4. **Incoming Request**
 5. **Dispatching**
