@@ -61,3 +61,30 @@ Key steps:
 
 3. Set a local server name/version and call initialize(), which will forward all proxied tools alongside any local ones. 
 [[Code]](../blob/master/mcp-mediator-example/src/main/java/io/github/makbn/mcp/mediator/example/ProxyMcpMediatorStdioExample.java)
+
+### Mix and Match
+
+`ProxyMcpMediator` is basically and extension to `DefaultMcpMediator` with added functionallity to proxy requests to remote servers. This means it can handle registered MCP Mediator Request Handlers as well. Below is a comprehensive example demonstrating how to set up a ProxyMcpMediator that integrates a remote MCP server and registers a local handler:
+
+```java 
+ProxyMcpMediator mediator = new ProxyMcpMediator(McpMediatorConfigurationBuilder.builder()
+                .creatProxy()
+                .serializer(new ObjectMapper())
+                .tools(true)
+                .addRemoteServer(McpMediatorProxyConfiguration.McpMediatorRemoteMcpServerConfiguration.builder()
+                        .remoteTransportType(McpTransportType.STDIO)
+                        .remoteServerAddress(command)
+                        .remoteServerArgs(remoteServerArgs)
+                        .build())
+                .serverName(MY_EXAMPLE_MCP_SERVER_STDIO)
+                .serverVersion("1.0.0.0")
+                .build());
+
+// extend the proxy server with local tools and services 
+mediator.registerHandler(new DockerMcpRequestHandler());
+        
+mediator.initialize();
+```
+
+> [!WARNING]  
+> By registering a local handler with the same tool name as one provided by a remote server, you can override the behavior of that remote tool locally. To avoid unintentionally overriding local request handlers, choose unique handler method names carefully. In future development, a configuration point will be introduced to explicitly control the priority of request executors.
