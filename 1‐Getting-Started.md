@@ -90,5 +90,16 @@ Each registered MCP Mediator Request Handler is responsible for handling request
 
 
 ### 7. **Response Delivery**
+
+-  `DefaultMcpMediator` wraps the handler’s output in JSON‑RPC format.
+-  The transport server writes it back on `STDIO` (or `SSE/HTTP`).
+
+For now, all the MCP `CallToolResult` are a list of `TextContent`. Based on the requiremest of the project in future, this might change to generic `Content` to support `ImageContent` and `EmbeddedResource` as well.
+
+
 ### 8. **Lifecycle Hooks**
 
+At key points—initialization, before/after each request, shutdown—you can attach McpMediatorListeners to log metrics, perform cleanup, or fire custom events.
+
+> [!NOTE]  
+> This feature is not implemented yet but the main goal here is to make it easier to receive the events happening during the lifecycle of the mediator and make it easier to collect information for debugging. Anything that aligns with the goal will be avalible as an MCP Mediator Event.
