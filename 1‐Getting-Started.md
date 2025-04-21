@@ -70,7 +70,7 @@ A client sends a JSON‑RPC call on STDIO:
 {"jsonrpc":"2.0","method":"docker.listContainers","params":{"loadAllContainers":"false"},"id":1}
 ```
 
--  The transport server deserializes it to an instance of McpRequest in this case, [`AllDockerContainersMcpRequest`](mcp_mediator/blob/master/mcp-mediator-implementation-docker/src/main/java/io/github/makbn/mcp/mediator/docker/request/AllDockerContainersMcpRequest.java).
+-  The transport server deserializes it to an instance of McpRequest in this case, [`AllDockerContainersMcpRequest`](blob/master/mcp-mediator-implementation-docker/src/main/java/io/github/makbn/mcp/mediator/docker/request/AllDockerContainersMcpRequest.java).
 
 5. **Dispatching**
 6. **Tool Execution**
