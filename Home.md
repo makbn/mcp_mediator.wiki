@@ -1,4 +1,4 @@
-# MCP Mediator Wiki
+# MCP Mediator Guid
 
 Welcome to the **MCP Mediator** project wiki! The MCP Mediator is a Java‑based implementation of the Model Context Protocol, enabling seamless integration between MCP clients and servers.  
 
