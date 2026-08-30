@@ -100,3 +100,63 @@ McpMediatorDefaultConfiguration config = McpMediatorConfigurationBuilder.builder
 ```
 
 This guarantees resilient execution, preventing unhandled runtime exceptions from crashing the server loop and terminating the client connection.
+
+## Security & Authorization Interceptors
+
+While traditional HTTP endpoints use headers for token-based authorization (like JWTs or Basic Auth), MCP requests (especially over `STDIO`) rely purely on JSON payloads. The Mediator provides the `McpMediatorInterceptor` interface, allowing you to intercept raw incoming requests, extract tokens embedded within the arguments payload, and bridge them into Spring Security seamlessly.
+
+### Creating an Interceptor
+
+You can implement an interceptor to extract a token from the incoming JSON request:
+
+```java
+import io.github.makbn.mcp.mediator.api.McpMediatorInterceptor;
+import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+
+public class JwtMcpInterceptor implements McpMediatorInterceptor {
+    @Override
+    public void intercept(Object request) throws Exception {
+        if (request instanceof CallToolRequest callReq) {
+            // Suppose the client sends the token in a "token" argument
+            Object tokenObj = callReq.arguments().get("token");
+            if (tokenObj instanceof String token) {
+                // Validate your token and create Spring authentication
+                var auth = new UsernamePasswordAuthenticationToken("user", token, List.of());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            } else {
+                throw new SecurityException("Unauthorized: Missing or invalid token");
+            }
+        }
+    }
+}
+```
+
+### Thread Context Propagation
+
+Because the MCP Mediator runs tools asynchronously in a background `ExecutorService`, standard `ThreadLocal` contexts (like `SecurityContextHolder`) will be lost when crossing thread boundaries unless correctly propagated.
+
+To fix this, you must configure the mediator to use Spring's `DelegatingSecurityContextExecutorService`, which safely transfers the security context to the background execution threads.
+
+```java
+import org.springframework.security.concurrent.DelegatingSecurityContextExecutorService;
+import java.util.concurrent.Executors;
+
+// 1. Create a delegated thread pool
+ExecutorService delegatedExecutor = new DelegatingSecurityContextExecutorService(
+    Executors.newCachedThreadPool()
+);
+
+// 2. Build configuration with your interceptor and delegated executor
+McpMediatorDefaultConfiguration config = McpMediatorConfigurationBuilder.builder()
+    .createDefault()
+    .serverName("secure_mcp_server")
+    .addInterceptor(new JwtMcpInterceptor())
+    .executorService(delegatedExecutor) // Crucial for Spring Security ThreadLocal propagation!
+    .build();
+
+DefaultMcpMediator mediator = new DefaultMcpMediator(config);
+```
+
+By supplying both the interceptor and the executor service, you emulate `OncePerRequestFilter`-style authorization entirely natively within the MCP STDIO environment!
